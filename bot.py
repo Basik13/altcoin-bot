@@ -30,8 +30,9 @@ btc_change_4h = 0.0
 try:
     btc_bars = exchange.fetch_ohlcv('BTC/USDT:USDT', timeframe='1h', limit=6)
     if len(btc_bars) >= 5:
-        btc_open_4h = float(btc_bars[-5])
-        btc_now = float(btc_bars[-1])
+        btc_open_4h = float(itemgetter(4)(btc_bars[-5]))
+btc_now = float(itemgetter(4)(btc_bars[-1]))
+ 
         btc_change_4h = ((btc_now - btc_open_4h) / btc_open_4h) * 100
         if btc_change_4h >= 2.5:
             btc_safe = False
