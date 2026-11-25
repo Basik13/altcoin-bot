@@ -1,0 +1,28 @@
+name: Altcoin Drop Bot 24/7
+on:
+  schedule:
+    - cron: '2 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install ccxt pandas requests
+      - env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python bot.py
+      - run: |
+          git config user.name "CryptoBot"
+          git config user.email "bot@://github.com"
+          git add portfolio.json
+          git commit -m "Update trades" || exit 0
+          git push
