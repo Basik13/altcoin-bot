@@ -24,7 +24,7 @@ if not is_first_run:
 else:
     state = {'balance': 1000.0, 'positions': {}, 'wins': 0, 'losses': 0}
 
-exchange = ccxt.bybit({'enableRateLimit': True, 'options': {'defaultType': 'linear'}})
+exchange = ccxt.okx({'enableRateLimit': True, 'options': {'defaultType': 'swap'}})
 tickers = exchange.fetch_tickers()
 
 # 1. ПРОВЕРКА ОТКРЫТЫХ ВИРТУАЛЬНЫХ СДЕЛОК
@@ -61,7 +61,7 @@ for sym, pos in state['positions'].items():
 for sym in closed_now:
     del state['positions'][sym]
 
-# 2. СКАНИРОВАНИЕ БИРЖИ BYBIT (КОРИДОР ОБЪЕМА 1M - 30M $)
+# 2. СКАНИРОВАНИЕ ФЬЮЧЕРСОВ OKX (КОРИДОР ОБЪЕМА 1M - 30M $)
 hot_coins = [
     s for s, d in tickers.items()
     if s.endswith('/USDT:USDT') and d.get('quoteVolume')
@@ -82,7 +82,8 @@ for symbol in hot_coins:
         if pump_size < 50.0:
             continue
 
-        rockets_found.append(f"{symbol.split('/')[0]} (+{round(pump_size)}%)")
+        coin_name = symbol.split('/')[0]
+        rockets_found.append(f"{coin_name} (+{round(pump_size)}%)")
         if len(state['positions']) >= 3 or symbol in state['positions']:
             continue
 
@@ -115,7 +116,7 @@ for symbol in hot_coins:
                 'size_usdt': 150.0, 'tp1_hit': False
             }
             send_tg(
-                f"🔥 [PAPER] ОТКРЫТ ШОРТ: {symbol}\n"
+                f"🔥 [PAPER] ОТКРЫТ ШОРТ: {coin_name}/USDT\n"
                 f"🚀 Взлет был: +{round(pump_size, 1)}%\n"
                 f"📉 Вход: {price}\n"
                 f"🛑 Стоп: {stop_p}\n"
@@ -129,4 +130,4 @@ with open(STATE_FILE, 'w') as f:
 
 if is_first_run:
     r_text = ", ".join(rockets_found[:10]) if rockets_found else "пока нет"
-    send_tg(f"✅ Бот запущен в облаке 24/7!\n💰 Виртуальный баланс: 1000.0 $\n🚀 Ракеты на радаре (>50%): {r_text}")
+    send_tg(f"✅ Бот запущен в облаке 24/7 (OKX)!\n💰 Виртуальный баланс: 1000.0 $\n🚀 Ракеты на радаре (>50%): {r_text}")
