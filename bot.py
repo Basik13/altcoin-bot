@@ -63,7 +63,7 @@ for sym in closed_now:
 hot_coins = [
     s for s, d in tickers.items()
     if s.endswith('/USDT:USDT') and d.get('quoteVolume')
-    and (1000000 <= d['quoteVolume'] <= 30000000)
+    and (1000000 <= d['quoteVolume'] <= 150000000)
 ]
 
 rockets_found = []
@@ -77,7 +77,7 @@ for symbol in hot_coins:
         base_low = df['low'].iloc[-74:-2].min()
         peak_high = df['high'].iloc[-50:-2].max()
         pump_size = ((peak_high - base_low) / base_low) * 100
-        if pump_size < 50.0:
+        if pump_size < 30.0:
             continue
 
         coin_name = symbol.split('/')[0]
