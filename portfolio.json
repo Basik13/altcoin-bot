@@ -16,6 +16,14 @@
       "tp2": 0.022576,
       "size_usdt": 150.0,
       "tp1_hit": false
+    },
+    "BLUR/USDT:USDT": {
+      "entry": 0.009725,
+      "stop": 0.01055,
+      "tp1": 0.008735,
+      "tp2": 0.007744,
+      "size_usdt": 150.0,
+      "tp1_hit": false
     }
   },
   "wins": 0,
