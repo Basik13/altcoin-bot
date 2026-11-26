@@ -23,6 +23,6 @@ jobs:
       - run: |
           git config user.name "CryptoBot"
           git config user.email "bot@://github.com"
-          git add portfolio.json
+          git add portfolio.json journal.csv
           git commit -m "Update trades" || exit 0
           git push
