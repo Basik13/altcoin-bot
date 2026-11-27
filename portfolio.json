@@ -1,5 +1,5 @@
 {
-  "balance": 993.2248968416892,
+  "balance": 987.1866872237117,
   "positions": {
     "SKDD/USDT:USDT": {
       "entry": 11.199,
@@ -16,23 +16,12 @@
       "tp2": 0.022576,
       "size_usdt": 150.0,
       "tp1_hit": false
-    },
-    "PROS/USDT:USDT": {
-      "entry": 0.6675,
-      "stop": 0.694554,
-      "tp1": 0.635036,
-      "tp2": 0.602571,
-      "size_usdt": 148.98,
-      "tp1_hit": false,
-      "score": 59,
-      "pump_size": 32.81140042223786,
-      "drop_pct": 46.86327077747991,
-      "mode": "\u0423\u043c\u0435\u0440\u0435\u043d\u043d\u044b\u0439 \u043f\u0430\u043c\u043f"
     }
   },
   "wins": 0,
-  "losses": 1,
+  "losses": 2,
   "cooldowns": {
-    "BLUR/USDT:USDT": 1795751633.8497562
+    "BLUR/USDT:USDT": 1795751633.8497562,
+    "PROS/USDT:USDT": 1795769855.6184387
   }
 }
