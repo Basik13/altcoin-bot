@@ -1,14 +1,6 @@
 {
-  "balance": 993.1365197980488,
+  "balance": 974.8946753814866,
   "positions": {
-    "SLX/USDT:USDT": {
-      "entry": 0.03188,
-      "stop": 0.035757,
-      "tp1": 0.027228,
-      "tp2": 0.022576,
-      "size_usdt": 150.0,
-      "tp1_hit": false
-    },
     "INIT/USDT:USDT": {
       "entry": 0.10776,
       "stop": 0.134166,
@@ -32,12 +24,25 @@
       "pump_size": 72.96187683284457,
       "drop_pct": 45.41800643086817,
       "mode": "\u041c\u0435\u0433\u0430-\u0440\u0430\u043a\u0435\u0442\u0430"
+    },
+    "ME/USDT:USDT": {
+      "entry": 0.03845,
+      "stop": 0.040237,
+      "tp1": 0.036305,
+      "tp2": 0.03416,
+      "size_usdt": 146.23,
+      "tp1_hit": false,
+      "score": 34,
+      "pump_size": 32.4371205550737,
+      "drop_pct": 65.59714795008915,
+      "mode": "\u0423\u043c\u0435\u0440\u0435\u043d\u043d\u044b\u0439 \u043f\u0430\u043c\u043f"
     }
   },
   "wins": 1,
-  "losses": 2,
+  "losses": 3,
   "cooldowns": {
     "BLUR/USDT:USDT": 1795751633.8497562,
-    "PROS/USDT:USDT": 1795769855.6184387
+    "PROS/USDT:USDT": 1795769855.6184387,
+    "SLX/USDT:USDT": 1795812623.7641337
   }
 }
