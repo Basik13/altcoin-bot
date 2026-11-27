@@ -1,13 +1,13 @@
 {
-  "balance": 1000.0,
+  "balance": 993.2248968416892,
   "positions": {
     "SKDD/USDT:USDT": {
       "entry": 11.199,
-      "stop": 11.939357,
+      "stop": 11.199,
       "tp1": 10.310571,
       "tp2": 9.422143,
-      "size_usdt": 150.0,
-      "tp1_hit": false
+      "size_usdt": 75.0,
+      "tp1_hit": true
     },
     "SLX/USDT:USDT": {
       "entry": 0.03188,
@@ -16,17 +16,11 @@
       "tp2": 0.022576,
       "size_usdt": 150.0,
       "tp1_hit": false
-    },
-    "BLUR/USDT:USDT": {
-      "entry": 0.009725,
-      "stop": 0.01055,
-      "tp1": 0.008735,
-      "tp2": 0.007744,
-      "size_usdt": 150.0,
-      "tp1_hit": false
     }
   },
   "wins": 0,
-  "losses": 0,
-  "cooldowns": {}
+  "losses": 1,
+  "cooldowns": {
+    "BLUR/USDT:USDT": 1795751633.8497562
+  }
 }
