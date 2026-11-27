@@ -1,14 +1,6 @@
 {
-  "balance": 987.1866872237117,
+  "balance": 993.1365197980488,
   "positions": {
-    "SKDD/USDT:USDT": {
-      "entry": 11.199,
-      "stop": 10.310571,
-      "tp1": 10.310571,
-      "tp2": 9.422143,
-      "size_usdt": 75.0,
-      "tp1_hit": true
-    },
     "SLX/USDT:USDT": {
       "entry": 0.03188,
       "stop": 0.035757,
@@ -28,9 +20,21 @@
       "pump_size": 81.36369261230044,
       "drop_pct": 59.011406844106475,
       "mode": "\u041c\u0435\u0433\u0430-\u0440\u0430\u043a\u0435\u0442\u0430"
+    },
+    "NES/USDT:USDT": {
+      "entry": 0.2384,
+      "stop": 0.26922,
+      "tp1": 0.194371,
+      "tp2": 0.128329,
+      "size_usdt": 148.97,
+      "tp1_hit": false,
+      "score": 76,
+      "pump_size": 72.96187683284457,
+      "drop_pct": 45.41800643086817,
+      "mode": "\u041c\u0435\u0433\u0430-\u0440\u0430\u043a\u0435\u0442\u0430"
     }
   },
-  "wins": 0,
+  "wins": 1,
   "losses": 2,
   "cooldowns": {
     "BLUR/USDT:USDT": 1795751633.8497562,
