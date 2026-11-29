@@ -3,5 +3,6 @@
   "positions": {},
   "wins": 0,
   "losses": 0,
-  "cooldowns": {}
+  "cooldowns": {},
+  "pnl_log": []
 }
