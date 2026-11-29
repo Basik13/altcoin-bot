@@ -426,8 +426,8 @@ f"🛑 Щит-Стоп: {stop_p}\n"
 f"🎯 Орбита 1: {tp1_p}\n"
 f"🪐 Орбита 2: {tp2_p}"
 )
-if skipped_names:
-send_tg(f"⚖️ Аукцион орбит: слоты заняты лидерами, пропущены: {', '.join(skipped_names)}")
+    if skipped_names:
+        send_tg(f"⚖️ <b>Аукцион орбит:</b> слоты заняты лидерами, пропущены: {', '.join(skipped_names)}")
 with open(STATE_FILE, 'w') as f:
 json.dump(state, f, indent=2)
 active_info = []
