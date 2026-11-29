@@ -1,30 +1,6 @@
 {
-  "balance": 971.4709162596461,
+  "balance": 999.2050221677952,
   "positions": {
-    "INIT/USDT:USDT": {
-      "entry": 0.10776,
-      "stop": 0.134166,
-      "tp1": 0.070037,
-      "tp2": 0.013453,
-      "size_usdt": 148.08,
-      "tp1_hit": false,
-      "score": 82,
-      "pump_size": 81.36369261230044,
-      "drop_pct": 59.011406844106475,
-      "mode": "\u041c\u0435\u0433\u0430-\u0440\u0430\u043a\u0435\u0442\u0430"
-    },
-    "0G/USDT:USDT": {
-      "entry": 0.1033,
-      "stop": 0.1033,
-      "tp1": 0.098114,
-      "tp2": 0.092929,
-      "size_usdt": 71.675,
-      "tp1_hit": true,
-      "score": 62,
-      "pump_size": 43.750000000000014,
-      "drop_pct": 60.25974025974025,
-      "mode": "\u0423\u043c\u0435\u0440\u0435\u043d\u043d\u044b\u0439 \u043f\u0430\u043c\u043f"
-    },
     "BTW/USDT:USDT": {
       "entry": 1.198,
       "stop": 1.51762,
@@ -52,7 +28,7 @@
       "opened_at": 1795945682.1931653
     }
   },
-  "wins": 2,
+  "wins": 4,
   "losses": 4,
   "cooldowns": {}
 }
