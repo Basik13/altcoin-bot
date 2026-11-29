@@ -142,8 +142,8 @@ for sym, pos in state['positions'].items():
         send_tg(f"💰 <b>ТЕЙК-ПРОФИТ 2 (ПОЛНЫЙ): {coin}</b>\nПрибыль: <b>+{round(pnl, 2)} $</b>\n💰 Баланс: <b>{round(state['balance'], 2)} $</b>")
         continue
 
-    opened_at = pos.get('opened_at', now_ts)
-    if pos['tp1_hit'] and (now_ts - opened_at) >= 86400 and curr_price < pos['entry']:
+        opened_at = pos.get('opened_at', 0)
+    if (now_ts - opened_at) >= 86400 and curr_price < pos['entry']:
         pnl = (pos['entry'] - curr_price) / pos['entry'] * pos['size_usdt']
         state['balance'] += pnl
         state['wins'] += 1
