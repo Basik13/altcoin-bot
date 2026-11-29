@@ -1,49 +1,7 @@
 {
-  "balance": 985.8911722767955,
-  "positions": {
-    "BTW/USDT:USDT": {
-      "entry": 1.198,
-      "stop": 1.51762,
-      "tp1": 0.76423,
-      "tp2": 0.341875,
-      "size_usdt": 143.96,
-      "tp1_hit": false,
-      "score": 94,
-      "pump_size": 91.95678271308523,
-      "drop_pct": 52.34986945169713,
-      "mode": "\u041c\u0435\u0433\u0430-\u0440\u0430\u043a\u0435\u0442\u0430",
-      "opened_at": 1795896557.9230072
-    },
-    "PIEVERSE/USDT:USDT": {
-      "entry": 3.824,
-      "stop": 4.100857,
-      "tp1": 3.51392,
-      "tp2": 3.292434,
-      "size_usdt": 145.72,
-      "tp1_hit": false,
-      "score": 69,
-      "pump_size": 30.054595632349397,
-      "drop_pct": 51.05299930132748,
-      "mode": "\u0423\u043c\u0435\u0440\u0435\u043d\u043d\u044b\u0439 \u043f\u0430\u043c\u043f",
-      "opened_at": 1795945682.1931653
-    },
-    "LAB/USDT:USDT": {
-      "entry": 0.03427,
-      "stop": 0.039336,
-      "tp1": 0.028596,
-      "tp2": 0.024543,
-      "size_usdt": 147.88,
-      "tp1_hit": false,
-      "score": 40,
-      "pump_size": 43.0811179277437,
-      "drop_pct": 60.99683544303798,
-      "mode": "\u0423\u043c\u0435\u0440\u0435\u043d\u043d\u044b\u0439 \u043f\u0430\u043c\u043f",
-      "opened_at": 1795966738.9210856
-    }
-  },
-  "wins": 4,
-  "losses": 5,
-  "cooldowns": {
-    "PONS/USDT:USDT": 1795960762.8098705
-  }
+  "balance": 1000.0,
+  "positions": {},
+  "wins": 0,
+  "losses": 0,
+  "cooldowns": {}
 }
