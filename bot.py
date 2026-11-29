@@ -429,39 +429,42 @@ f"🪐 Орбита 2: {tp2_p}"
     if skipped_names:
         send_tg(f"⚖️ <b>Аукцион орбит:</b> слоты заняты лидерами, пропущены: {', '.join(skipped_names)}")
 with open(STATE_FILE, 'w') as f:
-json.dump(state, f, indent=2)
+    json.dump(state, f, indent=2)
+
 active_info = []
 for sym, pos in state['positions'].items():
-if sym in tickers:
-curr_price = float(tickers[sym]['last'])
-coin = sym.replace('/USDT:USDT', '')
-unrealized = (pos['entry'] - curr_price) / pos['entry'] * pos['size_usdt']
-sign = "+" if unrealized >= 0 else ""
-icon = "🛡" if pos.get('tp1_hit') else ("✨" if unrealized >= 0 else "🌑")
-tf_badge = f"[{pos.get('tf', '1h')}] "
-active_info.append(f"{icon} {tf_badge}{coin} ({round(pos['size_usdt'])}$): {pos['entry']} → {curr_price} ({sign}{round(unrealized, 2)}$)")
+    if sym in tickers:
+        curr_price = float(tickers[sym]['last'])
+        coin = sym.replace('/USDT:USDT', '')
+        unrealized = (pos['entry'] - curr_price) / pos['entry'] * pos['size_usdt']
+        sign = "+" if unrealized >= 0 else ""
+        icon = "🛡" if pos.get('tp1_hit') else ("✨" if unrealized >= 0 else "🌑")
+        tf_badge = f"[{pos.get('tf', '1h')}] "
+        active_info.append(f"{icon} {tf_badge}<b>{coin}</b> ({round(pos['size_usdt'])}$): <code>{pos['entry']}</code> → <code>{curr_price}</code> (<b>{sign}{round(unrealized, 2)}$</b>)")
+
 risky_final = sum(1 for p in state['positions'].values() if not p.get('tp1_hit', False))
 rockets_list.sort(key=itemgetter(0), reverse=True)
-top_rockets = "\n".join(map(itemgetter(1), rockets_list[:8])) if rockets_list else "🌑 В секторе тихо, метеоров пока нет"
-pos_block = "\n".join(active_info) if active_info else "🌑 Активных орбит пока нет"
+top_rockets = "\n".join(map(itemgetter(1), rockets_list[:8])) if rockets_list else "🌑 <i>В секторе тихо, метеоров пока нет</i>"
+pos_block = "\n".join(active_info) if active_info else "🌑 <i>Активных орбит пока нет</i>"
 next_size = round(state['balance'] * 0.111, 2)
 btc_sign = "+" if btc_change_4h >= 0 else ""
 if kill_switch_active:
-shield_status = f"🚨 KILL-SWITCH 24ч ({round(pnl_24h, 2)}$)"
+    shield_status = f"🚨 <b>KILL-SWITCH 24ч ({round(pnl_24h, 2)}$)</b>"
 elif not btc_safe:
-shield_status = f"🛑 ГРАВИ-ШТОРМ (BTC {btc_sign}{round(btc_change_4h, 2)}% за 4ч!)"
+    shield_status = f"🛑 <b>ГРАВИ-ШТОРМ (BTC {btc_sign}{round(btc_change_4h, 2)}% за 4ч!)</b>"
 else:
-shield_status = f"🌑 Космос чист ({btc_sign}{round(btc_change_4h, 2)}% за 4ч)"
+    shield_status = f"🌑 Космос чист ({btc_sign}{round(btc_change_4h, 2)}% за 4ч)"
 msk_time = msk_dt_obj.strftime("%H:%M МСК")
+
 send_tg(
-f"🌌 ЗВЁЗДНОЕ ПАДЕНИЕ • STARFALL v8.0\n"
-f"✦ {msk_time} • Глубокий космос ✦\n"
-f"━━━━━━━━━━━━━━━━━━\n"
-f"🛰 Грави-щит: {shield_status}\n"
-f"💎 Капитал: {round(state['balance'], 2)} $ (✨ {state['wins']} / 🌑 {state['losses']})\n"
-f"⚙️ След. ставка: {next_size} $ (5 орбит)\n\n"
-f"🛸 Активные орбиты (риск {risky_final}/5 | всего {len(state['positions'])}):\n{pos_block}\n\n"
-f"☄️ Метеоры на радаре (1H + 15m):\n{top_rockets}\n"
-f"━━━━━━━━━━━━━━━━━━\n"
-f"✦ STARFALL v8.0 • 7 модулей телеметрии ✦"
+    f"🌌 <b>ЗВЁЗДНОЕ ПАДЕНИЕ • STARFALL v8.0</b>\n"
+    f"✦ <code>{msk_time}</code> • Глубокий космос ✦\n"
+    f"━━━━━━━━━━━━━━━━━━\n"
+    f"🛰 Грави-щит: {shield_status}\n"
+    f"💎 Капитал: <b>{round(state['balance'], 2)} $</b> (✨ {state['wins']} / 🌑 {state['losses']})\n"
+    f"⚙️ След. ставка: <b>{next_size} $</b> (5 орбит)\n\n"
+    f"🛸 <b>Активные орбиты (риск {risky_final}/5 | всего {len(state['positions'])}):</b>\n{pos_block}\n\n"
+    f"☄️ <b>Метеоры на радаре (1H + 15m):</b>\n{top_rockets}\n"
+    f"━━━━━━━━━━━━━━━━━━\n"
+    f"✦ <i>STARFALL v8.0 • 7 модулей телеметрии</i> ✦"
 )
