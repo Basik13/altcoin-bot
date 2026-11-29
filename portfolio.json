@@ -1,5 +1,5 @@
 {
-  "balance": 967.8725953496751,
+  "balance": 971.4709162596461,
   "positions": {
     "INIT/USDT:USDT": {
       "entry": 0.10776,
@@ -15,11 +15,11 @@
     },
     "0G/USDT:USDT": {
       "entry": 0.1033,
-      "stop": 0.107621,
+      "stop": 0.1033,
       "tp1": 0.098114,
       "tp2": 0.092929,
-      "size_usdt": 143.35,
-      "tp1_hit": false,
+      "size_usdt": 71.675,
+      "tp1_hit": true,
       "score": 62,
       "pump_size": 43.750000000000014,
       "drop_pct": 60.25974025974025,
