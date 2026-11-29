@@ -177,7 +177,7 @@ for symbol in hot_coins:
         df = pd.DataFrame(bars, columns=['timestamp', 'open', 'high', 'low', 'close', 'volume'])
         
         low_idx = df['low'].iloc[-74:-2].idxmin()
-        high_idx = df['high'].iloc[-50:-2].max()
+        high_idx = df['high'].iloc[-50:-2].idxmax()
         if high_idx <= low_idx:
             continue
             
