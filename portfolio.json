@@ -1,6 +1,21 @@
 {
   "balance": 1000.0,
-  "positions": {},
+  "positions": {
+    "BLUR/USDT:USDT": {
+      "entry": 0.004011,
+      "stop": 0.004271,
+      "tp1": 0.003728,
+      "tp2": 0.003527,
+      "size_usdt": 111.0,
+      "tp1_hit": false,
+      "score": 74,
+      "pump_size": 23.29465043872062,
+      "drop_pct": 41.919805589307416,
+      "mode": "15m \u041c\u0435\u0442\u0435\u043e\u0440",
+      "tf": "15m",
+      "opened_at": 1796036784.2675173
+    }
+  },
   "wins": 0,
   "losses": 0,
   "cooldowns": {},
