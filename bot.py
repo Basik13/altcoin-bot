@@ -313,7 +313,7 @@ for symbol, vol_usdt in hot_coins:
     try:
         coin_name = symbol.replace('/USDT:USDT', '')
         in_cooldown = symbol in state['cooldowns']
-        res = scan_timeframe(symbol, vol_usdt, '1h', 80, 35, 31, 33.3)
+        res = scan_timeframe(symbol, vol_usdt, '1h', 80, 24, 20, 33.3)
         if not res and vol_usdt >= 1555555:
             res = scan_timeframe(symbol, vol_usdt, '15m', 80, 28, 24, 9.9)
         if not res:
