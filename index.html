@@ -178,7 +178,6 @@ async function loadData() {
         }).join('');
       }
     }
-
     const jRes = await fetch(RAW_BASE + 'journal.csv?t=' + Date.now());
     if (jRes.ok) {
       const txt = await jRes.text();
