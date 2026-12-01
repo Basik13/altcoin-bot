@@ -429,22 +429,26 @@ if btc_safe and not kill_switch_active and free_slots > 0 and candidates:
         )
     if skipped_names:
         send_tg(f"⚖️ <b>Аукцион орбит:</b> слоты заняты лидерами, пропущены: {', '.join(skipped_names)}")
-
-with open(STATE_FILE, 'w') as f:
-    json.dump(state, f, indent=2)
-
 active_info = []
 for sym, pos in state['positions'].items():
     if sym in tickers:
         curr_price = float(tickers[sym]['last'])
         coin = sym.replace('/USDT:USDT', '')
         unrealized = (pos['entry'] - curr_price) / pos['entry'] * pos['size_usdt']
+        pos['curr_price'] = curr_price
+        pos['unrealized'] = round(unrealized, 2)
         sign = "+" if unrealized >= 0 else ""
         icon = "🛡" if pos.get('tp1_hit') else ("✨" if unrealized >= 0 else "🌑")
         tf_badge = f"[{pos.get('tf', '1h')}] "
         active_info.append(f"{icon} {tf_badge}<b>{coin}</b> ({round(pos['size_usdt'])}$): <code>{pos['entry']}</code> → <code>{curr_price}</code> (<b>{sign}{round(unrealized, 2)}$</b>)")
+
 risky_final = sum(1 for p in state['positions'].values() if not p.get('tp1_hit', False))
 rockets_list.sort(key=itemgetter(0), reverse=True)
+state['rockets'] = [item[1] for item in rockets_list[:8]]
+
+with open(STATE_FILE, 'w') as f:
+    json.dump(state, f, indent=2)
+
 top_rockets = "\n".join(map(itemgetter(1), rockets_list[:8])) if rockets_list else "🌑 <i>В секторе тихо, метеоров пока нет</i>"
 pos_block = "\n".join(active_info) if active_info else "🌑 <i>Активных орбит пока нет</i>"
 next_size = round(state['balance'] * 0.088, 2)
