@@ -1,6 +1,21 @@
 {
   "balance": 992.0281950602599,
-  "positions": {},
+  "positions": {
+    "CASHCAT/USDT:USDT": {
+      "entry": 0.05826,
+      "stop": 0.060002,
+      "tp1": 0.056864,
+      "tp2": 0.055584,
+      "size_usdt": 87.3,
+      "tp1_hit": false,
+      "score": 59,
+      "pump_size": 10.052055286304077,
+      "drop_pct": 54.46428571428578,
+      "mode": "15m \u0422\u0443\u0440\u0431\u043e",
+      "tf": "15m",
+      "opened_at": 1796142879.869147
+    }
+  },
   "wins": 4,
   "losses": 1,
   "cooldowns": {},
