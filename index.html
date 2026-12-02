@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>STARFALL • Звёздное падение</title>
+<script src="https://telegram.org"></script>
+<style>
+  :root {
+    --bg: #02040a;
+    --card: rgba(9, 14, 28, 0.76);
+    --border: rgba(90, 165, 255, 0.24);
+    --cyan: #00e5ff;
+    --blue: #2979ff;
+    --gold: #ffbe55;
+    --green: #00ffa3;
+    --red: #ff3b6b;
+    --text: #f0f5ff;
+    --muted: #7f92b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: radial-gradient(ellipse at 50% 0%, #0a1633 0%, #030611 55%, #010206 100%); color: var(--text); min-height: 100vh; overflow-x: hidden; padding-bottom: 96px; }
+  canvas#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+  .earth-horizon { position: fixed; bottom: -155px; left: 50%; transform: translateX(-50%); width: 145vw; height: 230px; border-radius: 50%; background: radial-gradient(ellipse at 50% 18%, rgba(255, 190, 95, 0.55) 0%, rgba(255, 130, 40, 0.22) 22%, rgba(8, 22, 48, 0.95) 55%, #010206 100%); box-shadow: 0 -10px 45px rgba(0, 180, 255, 0.45), inset 0 6px 24px rgba(120, 220, 255, 0.85); z-index: 0; pointer-events: none; }
+  .earth-cities { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 260px; height: 42px; background: radial-gradient(ellipse at center, rgba(255, 200, 110, 0.45) 0%, transparent 72%); filter: blur(6px); z-index: 0; pointer-events: none; }
+
+  .wrap { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 14px; }
+  .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; backdrop-filter: blur(16px); margin-bottom: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.55); }
+  .title { font-size: 15px; font-weight: 800; letter-spacing: 0.8px; background: linear-gradient(90deg, #fff, #7dd3fc, #00e5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .pill { font-size: 10px; font-weight: 800; padding: 5px 10px; border-radius: 20px; background: rgba(0, 229, 255, 0.14); color: var(--cyan); border: 1px solid rgba(0, 229, 255, 0.38); box-shadow: 0 0 14px rgba(0, 229, 255, 0.25); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; backdrop-filter: blur(16px); margin-bottom: 12px; box-shadow: 0 8px 28px rgba(0,0,0,0.45); }
+  .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+  .val { font-size: 22px; font-weight: 800; margin-top: 4px; color: #fff; }
+  .val.green { color: var(--green); text-shadow: 0 0 18px rgba(0,255,163,0.35); }
+  .val.red { color: var(--red); text-shadow: 0 0 18px rgba(255,59,107,0.35); }
+  .radar-box { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .radar { position: relative; width: 92px; height: 92px; border-radius: 50%; border: 1px solid rgba(0, 229, 255, 0.45); background: radial-gradient(circle, rgba(41,121,255,0.22) 0%, rgba(2,4,10,0.95) 72%); flex-shrink: 0; overflow: hidden; box-shadow: inset 0 0 20px rgba(0,229,255,0.22); }
+  .radar::before { content: ''; position: absolute; inset: 21px; border-radius: 50%; border: 1px dashed rgba(0, 229, 255, 0.4); }
+  .radar::after { content: ''; position: absolute; top: 50%; left: 50%; width: 50%; height: 2px; background: linear-gradient(90deg, var(--cyan), transparent); transform-origin: 0 50%; animation: sweep 3.5s linear infinite; }
+  @keyframes sweep { to { transform: rotate(360deg); } }
+  .dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.6; } }
+  .sec-title { font-size: 13px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; color: #dce8ff; }
+  .chart-wrap { width: 100%; height: 105px; margin-top: 4px; background: radial-gradient(ellipse at center, rgba(0,229,255,0.08) 0%, transparent 75%); border-radius: 12px; }
+
+  .bh-btn { margin-top: 12px; width: 100%; padding: 11px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(8,18,42,0.95) 0%, rgba(16,38,78,0.9) 50%, rgba(8,18,42,0.95) 100%); border: 1px solid rgba(0, 229, 255, 0.45); display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; box-shadow: 0 0 22px rgba(0, 229, 255, 0.22), inset 0 0 14px rgba(41, 121, 255, 0.25); transition: transform 0.15s; }
+  .bh-btn:active { transform: scale(0.97); }
+  .bh-orb { position: relative; width: 32px; height: 32px; border-radius: 50%; background: conic-gradient(from 0deg, #00e5ff, #2979ff, #ffbe55, #00e5ff); display: flex; align-items: center; justify-content: center; animation: spinBH 6s linear infinite; box-shadow: 0 0 14px rgba(0, 229, 255, 0.7); flex-shrink: 0; }
+  .bh-orb::after { content: ''; width: 15px; height: 15px; border-radius: 50%; background: #010206; box-shadow: 0 0 6px 2px #000; }
+  @keyframes spinBH { to { transform: rotate(360deg); } }
+  .bh-text { font-size: 12px; font-weight: 800; letter-spacing: 0.7px; color: #e6f7ff; text-transform: uppercase; }
+  .bh-sub { font-size: 10px; color: var(--cyan); font-weight: 600; }
+  .pos-item { padding: 11px 12px; border-radius: 14px; background: rgba(41,121,255,0.08); border: 1px solid rgba(90,165,255,0.25); margin-bottom: 8px; }
+  .pos-item.up { background: linear-gradient(90deg, rgba(0, 255, 163, 0.1) 0%, rgba(9, 14, 28, 0.7) 100%); border-color: rgba(0, 255, 163, 0.32); }
+  .pos-item.dn { background: linear-gradient(90deg, rgba(255, 59, 107, 0.1) 0%, rgba(9, 14, 28, 0.7) 100%); border-color: rgba(255, 59, 107, 0.32); }
+  .pos-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 13px; }
+  .pos-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .tag { font-size: 10px; padding: 2px 7px; border-radius: 6px; background: rgba(0,229,255,0.18); color: #7dd3fc; margin-right: 6px; font-weight: 700; }
+  .j-card { padding: 11px 12px; border-radius: 14px; margin-bottom: 8px; border-left: 3px solid transparent; cursor: pointer; }
+  .j-card.win { background: linear-gradient(90deg, rgba(0, 255, 163, 0.11) 0%, rgba(9, 14, 28, 0.65) 100%); border: 1px solid rgba(0, 255, 163, 0.26); border-left: 3px solid var(--green); }
+  .j-card.loss { background: linear-gradient(90deg, rgba(255, 59, 107, 0.11) 0%, rgba(9, 14, 28, 0.65) 100%); border: 1px solid rgba(255, 59, 107, 0.26); border-left: 3px solid var(--red); }
+  .j-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 13px; }
+  .badge-pnl { padding: 3px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; }
+  .badge-pnl.win { background: rgba(0, 255, 163, 0.2); color: var(--green); }
+  .badge-pnl.loss { background: rgba(255, 59, 107, 0.2); color: var(--red); }
+  .j-sub { font-size: 11px; color: #9eb0d4; margin-top: 5px; line-height: 1.35; }
+  .rocket-row { padding: 9px 11px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(90,165,255,0.14); margin-bottom: 7px; font-size: 12px; line-height: 1.4; color: #dce8ff; }
+
+  .dock { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(2, 4, 10, 0.9); border-top: 1px solid var(--border); padding: 10px 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; z-index: 10; backdrop-filter: blur(16px); }
+  .btn { background: rgba(41, 121, 255, 0.18); border: 1px solid rgba(90, 165, 255, 0.42); color: #fff; padding: 11px 6px; border-radius: 13px; font-size: 11px; font-weight: 800; text-align: center; cursor: pointer; }
+  .btn.cyan { background: rgba(0, 229, 255, 0.16); border-color: rgba(0, 229, 255, 0.45); color: var(--cyan); }
+  .btn.red { background: rgba(255, 59, 107, 0.16); border-color: rgba(255, 59, 107, 0.45); color: #ff85a3; }
+
+  .cosmos-modal { position: fixed; inset: 0; z-index: 50; background: radial-gradient(circle at 50% 45%, #081838 0%, #02040a 65%, #000 100%); display: none; flex-direction: column; overflow: hidden; }
+  .cosmos-modal.open { display: flex; }
+  .galaxy-bg { position: absolute; top: 44%; left: 50%; width: 520px; height: 240px; transform: translate(-50%, -50%) rotate(-32deg); border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,255,255,0.9) 0%, rgba(0,229,255,0.65) 14%, rgba(41,121,255,0.35) 35%, rgba(255,180,80,0.18) 52%, transparent 72%); filter: blur(4px); pointer-events: none; opacity: 0.75; }
+  .galaxy-ring { position: absolute; top: 44%; left: 50%; width: 460px; height: 150px; transform: translate(-50%, -50%) rotate(-32deg); border-radius: 50%; border: 2px solid rgba(0, 229, 255, 0.28); box-shadow: 0 0 35px rgba(0, 229, 255, 0.35), inset 0 0 25px rgba(41, 121, 255, 0.4); pointer-events: none; }
+  .planet-deco1 { position: absolute; top: 24%; left: 14%; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #4fc3f7, #0d254c 70%, #02050c); box-shadow: -3px -3px 14px rgba(0, 229, 255, 0.45); pointer-events: none; }
+  .planet-deco2 { position: absolute; bottom: 26%; right: 10%; width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 28% 25%, #81d4fa, #102a54 65%, #010308); box-shadow: -4px -4px 18px rgba(0, 229, 255, 0.35); pointer-events: none; }
+  .cosmos-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(2, 5, 14, 0.72); border-bottom: 1px solid rgba(0, 229, 255, 0.22); backdrop-filter: blur(12px); }
+  .close-cosmos { padding: 7px 13px; border-radius: 12px; background: rgba(255, 59, 107, 0.18); border: 1px solid rgba(255, 59, 107, 0.45); color: #ff94ae; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .cosmos-scroll { position: relative; z-index: 2; flex: 1; overflow-x: auto; overflow-y: hidden; display: flex; align-items: center; padding: 10px 24px; -webkit-overflow-scrolling: touch; }
+  .cosmos-hint { position: relative; z-index: 2; text-align: center; font-size: 11px; color: #8cb8e8; padding: 4px 12px; }
+  .star-detail { position: relative; z-index: 3; margin: 0 14px 16px; padding: 14px 16px; border-radius: 20px; background: rgba(7, 13, 28, 0.92); border: 1px solid rgba(0, 229, 255, 0.38); backdrop-filter: blur(18px); box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.75); }
+</style>
+</head>
+<body>
+<div class="earth-horizon"></div>
+<div class="earth-cities"></div>
+<canvas id="stars"></canvas>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <div class="title">🌌 ЗВЁЗДНОЕ ПАДЕНИЕ</div>
+      <div class="sub">STARFALL v8.5 TURBO • Орбита Земли</div>
+    </div>
+    <div class="pill" id="netStatus">✦ ORBIT LIVE</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" style="margin:0">
+      <div class="lbl">💎 Капитал</div>
+      <div class="val" id="balanceVal">1000.00 $</div>
+      <div class="sub" id="pnlPct">0.00% от старта</div>
+    </div>
+    <div class="card" style="margin:0">
+      <div class="lbl">🎯 Винрейт</div>
+      <div class="val green" id="winrateVal">0%</div>
+      <div class="sub" id="wlCount">✨ 0 побед / 🌑 0 стопов</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="radar-box">
+      <div class="radar">
+        <div class="dot" style="top:24%;left:64%"></div>
+        <div class="dot" style="top:66%;left:30%;background:#00e5ff;box-shadow:0 0 10px #00e5ff"></div>
+        <div class="dot" style="top:44%;left:75%;background:#ffbe55"></div>
+        <div class="dot" style="top:32%;left:34%;background:#ff3b6b;box-shadow:0 0 8px #ff3b6b"></div>
+      </div>
+      <div style="flex:1">
+        <div class="lbl">🛰 Орбитальный сканер OKX</div>
+        <div style="font-size:15px;font-weight:800;margin:4px 0" id="slotsText">Орбиты: 0 / 7 занято</div>
+        <div class="sub" id="nextBetText">След. ставка: 88.00 $ (8.8%)</div>
+        <div class="sub" style="margin-top:5px;color:#00e5ff">✦ 7 модулей телеметрии в сети</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title"><span>✨ Созвездие капитала</span><span id="tradesTotal" style="color:var(--cyan)">0 звёзд</span></div>
+    <div class="chart-wrap" id="chartBox"></div>
+    <div class="bh-btn" onclick="openCosmos()">
+      <div class="bh-orb"></div>
+      <div style="text-align:left">
+        <div class="bh-text">Открыть космос</div>
+        <div class="bh-sub">Интерактивная карта всех звёзд и причин сделок</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title"><span>🛸 Активные орбиты</span><span id="activeCount" style="color:#7dd3fc">0</span></div>
+    <div id="positionsList"><div class="sub">🌑 Активных орбит сейчас нет</div></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title"><span>☄️ Метеоры на радаре (1H + 15m)</span><span id="rocketsCount" style="color:var(--cyan)">0</span></div>
+    <div id="rocketsList"><div class="sub">🌑 В секторе тихо, метеоров пока нет</div></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title"><span>🌠 Бортовой журнал (Плюс / Минус)</span><span onclick="loadData()" style="color:var(--cyan);cursor:pointer;font-weight:800">↻ Обновить</span></div>
+    <div id="journalList"><div class="sub">Синхронизация звёздной телеметрии...</div></div>
+  </div>
+</div>
+
+<div class="dock">
+  <div class="btn cyan" onclick="cmd('Скан орбит')">⚡ СКАН</div>
+  <div class="btn" onclick="cmd('Режим паузы')">⏸ ПАУЗА</div>
+  <div class="btn red" onclick="cmd('Закрытие орбит')">🛑 СТОП-ВСЕ</div>
+</div>
+
+<div class="cosmos-modal" id="cosmosModal">
+  <div class="galaxy-bg"></div>
+  <div class="galaxy-ring"></div>
+  <div class="planet-deco1"></div>
+  <div class="planet-deco2"></div>
+  <div class="cosmos-top">
+    <div>
+      <div class="title" style="font-size:16px">🌌 ОТКРЫТЫЙ КОСМОС СДЕЛОК</div>
+      <div class="sub" id="cosmosStats">Нажми на любую звезду для разбора</div>
+    </div>
+    <div class="close-cosmos" onclick="closeCosmos()">✕ ВЕРНУТЬСЯ</div>
+  </div>
+  <div class="cosmos-hint">👈 Листай галактику влево-вправо и нажимай на звёзды 👉</div>
+  <div class="cosmos-scroll" id="cosmosScroll"></div>
+  <div class="star-detail" id="starDetailBox">
+    <div class="sub" style="text-align:center">✨ Выбери любую звезду на карте выше, чтобы увидеть её историю</div>
+  </div>
+</div>
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor('#02040a'); tg.setBackgroundColor('#02040a'); }
+
+const c = document.getElementById('stars'), ctx = c.getContext('2d');
+let w, h, stars = [], meteors = [];
+function initStars() {
+  w = c.width = window.innerWidth; h = c.height = window.innerHeight;
+  const colors = ['#ffffff', '#bae6fd', '#7dd3fc', '#00e5ff', '#ffbe55'];
+  stars = Array.from({length: 165}, () => ({
+    x: Math.random() * w, y: Math.random() * h,
+    r: Math.random() * 1.8 + 0.3, s: Math.random() * 0.22 + 0.03,
+    a: Math.random() * Math.PI * 2, col: colors[Math.floor(Math.random() * colors.length)]
+  }));
+}
+function spawnMeteor() {
+  if (Math.random() < 0.022 && meteors.length < 2) {
+    meteors.push({ x: Math.random() * w, y: 0, vx: -2.6 - Math.random() * 2, vy: 4 + Math.random() * 3, life: 1 });
+  }
+}
+function drawStars() {
+  ctx.clearRect(0, 0, w, h);
+  stars.forEach(st => {
+    st.y += st.s; st.a += 0.03;
+    if (st.y > h) st.y = 0;
+    ctx.globalAlpha = 0.35 + Math.abs(Math.sin(st.a)) * 0.65;
+    ctx.fillStyle = st.col;
+    ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
+  });
+  spawnMeteor();
+  meteors.forEach((m, idx) => {
+    m.x += m.vx; m.y += m.vy; m.life -= 0.025;
+    if (m.life <= 0) { meteors.splice(idx, 1); return; }
+    const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 14, m.y - m.vy * 14);
+    grad.addColorStop(0, `rgba(0, 229, 255, ${m.life})`);
+    grad.addColorStop(1, 'rgba(41, 121, 255, 0)');
+    ctx.strokeStyle = grad; ctx.lineWidth = 2; ctx.globalAlpha = m.life;
+    ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 14, m.y - m.vy * 14); ctx.stroke();
+  });
+  requestAnimationFrame(drawStars);
+}
+window.addEventListener('resize', initStars); initStars(); drawStars();
+
+const RAW_BASE = './';
+let globalCosmosNodes = [];
+let selectedStarIdx = -1;
+
+function cmd(name) {
+  const msg = `🛰 Команда «${name}» готова к запуску!\n\nСейчас бот работает в бесплатном облаке GitHub Actions (автоскан каждый час). Мгновенное управление кнопками активируется после переезда на VPS-сервер.`;
+  if (tg && tg.showAlert) tg.showAlert(msg); else alert(msg);
+}
+
+function openCosmos() {
+  document.getElementById('cosmosModal').classList.add('open');
+  if (globalCosmosNodes.length > 0) {
+    selectStar(globalCosmosNodes.length - 1);
+    const sc = document.getElementById('cosmosScroll');
+    sc.scrollLeft = sc.scrollWidth;
+  }
+}
+function closeCosmos() {
+  document.getElementById('cosmosModal').classList.remove('open');
+}
+
+function selectStar(idx) {
+  selectedStarIdx = idx;
+  renderBigCosmos();
+  const n = globalCosmosNodes.at(idx);
+  if (!n) return;
+  const box = document.getElementById('starDetailBox');
+  if (idx === 0) {
+    box.innerHTML = `
+      <div class="j-top"><span>💠 СТАРТ МИССИИ • Звезда #0</span><span class="badge-pnl win" style="background:rgba(0,229,255,0.2);color:#00e5ff">1000.00 $</span></div>
+      <div class="j-sub" style="margin-top:6px">Точка запуска орбитального конвейера <b>STARFALL</b>. Отсюда строится вся траектория созвездия капитала.</div>
+    `;
+    return;
+  }
+  const isWin = n.pnl >= 0;
+  const cls = isWin ? 'win' : 'loss';
+  const sign = isWin ? '+' : '';
+  const icon = isWin ? '✨' : '🌑';
+  box.innerHTML = `
+    <div class="j-top">
+      <span>${icon} Звезда #${idx} • <b>${n.coin}</b> <span class="tag">${n.mode}</span></span>
+      <span class="badge-pnl ${cls}">${sign}${n.pnl.toFixed(2)} $</span>
+    </div>
+    <div class="j-sub" style="margin-top:7px;color:#dce8ff">
+      📅 Время: <b>${n.dt}</b> • Импульс: <b>${n.pump}</b> • Рейтинг: <b>${n.score}</b><br>
+      🎯 Исход: <b>${n.outcome}</b> • Капитал после звезды: <b style="color:#00e5ff">${n.bal.toFixed(2)} $</b><br>
+      📝 Причина: <span style="color:#9eb0d4">${n.reason || 'Отработка по алгоритму'}</span>
+    </div>
+  `;
+}
+
+async function loadData() {
+  try {
+    const pRes = await fetch(RAW_BASE + 'portfolio.json?t=' + Date.now());
+    if (pRes.ok) {
+      const p = await pRes.json();
+      const bal = Number(p.balance || 1000);
+      const wins = Number(p.wins || 0), losses = Number(p.losses || 0);
+      const total = wins + losses;
+      const wr = total > 0 ? Math.round((wins / total) * 100) : 0;
+      const diff = ((bal - 1000) / 1000 * 100).toFixed(2);
+      document.getElementById('balanceVal').textContent = bal.toFixed(2) + ' $';
+      document.getElementById('balanceVal').className = 'val ' + (bal >= 1000 ? 'green' : 'red');
+      document.getElementById('pnlPct').textContent = (diff >= 0 ? '+' : '') + diff + '% от старта (1000$)';
+      document.getElementById('winrateVal').textContent = wr + '%';
+      document.getElementById('wlCount').textContent = `✨ ${wins} побед / 🌑 ${losses} стопов`;
+      document.getElementById('nextBetText').textContent = `След. ставка: ${(bal * 0.088).toFixed(2)} $ (8.8%)`;
+
+      const posEntries = Object.entries(p.positions || {});
+      document.getElementById('slotsText').textContent = `Орбиты: ${posEntries.length} / 7 занято`;
+      document.getElementById('activeCount').textContent = posEntries.length;
+      const posBox = document.getElementById('positionsList');
+      if (posEntries.length === 0) {
+        posBox.innerHTML = '<div class="sub">🌑 Активных орбит сейчас нет</div>';
+      } else {
+        posBox.innerHTML = posEntries.map(([sym, d]) => {
+          const coin = sym.replace('/USDT:USDT', '');
+          const tf = d.tf || '1h';
+          const hasUnr = typeof d.unrealized === 'number';
+          const unr = hasUnr ? d.unrealized : 0;
+          const isUp = unr >= 0;
+          const cardCls = hasUnr ? (isUp ? 'up' : 'dn') : '';
+          const pnlBadge = hasUnr
+            ? `<span class="badge-pnl ${isUp ? 'win' : 'loss'}">${isUp ? '+' : ''}${unr.toFixed(2)} $</span>`
+            : `<span style="color:#00e5ff">${Number(d.size_usdt).toFixed(1)} $</span>`;
+          const curStr = d.curr_price ? ` → <b style="color:#fff">${d.curr_price}</b>` : '';
+          return `<div class="pos-item ${cardCls}">
+            <div class="pos-top"><span><span class="tag">${tf}</span>${coin}/USDT <span style="font-size:11px;color:#7f92b8">(${Number(d.size_usdt).toFixed(0)}$)</span></span>${pnlBadge}</div>
+            <div class="pos-meta"><span>Вход: ${d.entry}${curStr}</span><span style="color:#00ffa3">Т1: ${d.tp1}</span><span style="color:#ff85a3">Стоп: ${d.stop}</span></div>
+          </div>`;
+        }).join('');
+      }
+
+      const rockets = p.rockets || [];
+      document.getElementById('rocketsCount').textContent = rockets.length;
+      const rBox = document.getElementById('rocketsList');
+      if (rockets.length === 0) {
+        rBox.innerHTML = '<div class="sub">🌑 В секторе тихо, метеоров пока нет</div>';
+      } else {
+        rBox.innerHTML = rockets.map(line => `<div class="rocket-row">${line}</div>`).join('');
+      }
+    }
+
+    const jRes = await fetch(RAW_BASE + 'journal.csv?t=' + Date.now());
+    if (jRes.ok) {
+      const txt = await jRes.text();
+      const lines = txt.trim().split('\n').slice(1).filter(Boolean);
+      document.getElementById('tradesTotal').textContent = lines.length + ' звёзд';
+      document.getElementById('cosmosStats').textContent = `Всего в галактике: ${lines.length} звёзд`;
+      const curve = new Array(1).fill(1000);
+      let cur = 1000;
+      globalCosmosNodes = [{ bal: 1000, pnl: 0, coin: 'СТАРТ' }];
+      const parsed = lines.map(line => {
+        const cols = line.split(';');
+        const pnl = parseFloat((cols.at(7) || '0').replace(',', '.')) || 0;
+        cur += pnl;
+        curve.push(cur);
+        const item = {
+          dt: cols.at(0), coin: cols.at(1), mode: cols.at(2),
+          score: cols.at(3), pump: cols.at(4), outcome: cols.at(6),
+          pnl: pnl, reason: cols.at(8), bal: cur
+        };
+        globalCosmosNodes.push(item);
+        return item;
+      });
+      renderMiniConstellation(curve);
+      renderBigCosmos();
+
+      const jBox = document.getElementById('journalList');
+      if (parsed.length === 0) {
+        jBox.innerHTML = '<div class="sub">Пока нет закрытых сделок в журнале</div>';
+      } else {
+        jBox.innerHTML = parsed.slice().reverse().slice(0, 20).map((r, revIdx) => {
+          const realIdx = parsed.length - revIdx;
+          const isWin = r.pnl >= 0;
+          const statusCls = isWin ? 'win' : 'loss';
+          const icon = isWin ? '✨' : '🌑';
+          const sign = isWin ? '+' : '';
+          return `<div class="j-card ${statusCls}" onclick="openCosmos();selectStar(${realIdx})">
+            <div class="j-top">
+              <span>${icon} ${r.coin} <span class="tag">${r.mode}</span></span>
+              <span class="badge-pnl ${statusCls}">${sign}${r.pnl.toFixed(2)} $</span>
+            </div>
+            <div class="j-sub">${r.dt} • <b>${r.outcome}</b> (${r.pump})<br>${r.reason || ''}</div>
+          </div>`;
+        }).join('');
+      }
+    }
+  } catch (e) {
+    document.getElementById('journalList').innerHTML = '<div class="sub">Ожидание синхронизации: ' + e.message + '</div>';
+  }
+}
+
+function renderMiniConstellation(pts) {
+  const box = document.getElementById('chartBox');
+  if (pts.length < 2) {
+    box.innerHTML = '<div class="sub" style="padding-top:38px;text-align:center">✨ Созвездие зажжётся после 2+ сделок</div>';
+    return;
+  }
+  const min = Math.min(...pts) * 0.9985, max = Math.max(...pts) * 1.0015;
+  const W = 400, H = 98;
+  const nodes = pts.map((v, i) => ({
+    x: (i / (pts.length - 1)) * (W - 28) + 14,
+    y: H - ((v - min) / (max - min || 1)) * (H - 26) - 13,
+    v, prev: i > 0 ? pts.at(i - 1) : v
+  }));
+  let linesSvg = '';
+  for (let i = 1; i < nodes.length; i++) {
+    const a = nodes.at(i - 1), b = nodes.at(i);
+    const col = b.v >= a.v ? '#00ffa3' : '#ff3b6b';
+    linesSvg += `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${col}" stroke-width="2" stroke-opacity="0.85"/>`;
+  }
+  const starsSvg = nodes.map((p, idx) => {
+    const col = idx === 0 ? '#00e5ff' : (p.v >= p.prev ? '#00ffa3' : '#ff3b6b');
+    const r = idx === nodes.length - 1 ? 5.5 : 4;
+    return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="#ffffff" stroke="${col}" stroke-width="1.8"/>`;
+  }).join('');
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%">${linesSvg}${starsSvg}</svg>`;
+}
+
+function renderBigCosmos() {
+  const box = document.getElementById('cosmosScroll');
+  const pts = globalCosmosNodes.map(n => n.bal);
+  if (pts.length < 1) return;
+  const min = Math.min(...pts) * 0.997, max = Math.max(...pts) * 1.003;
+  const stepX = 86;
+  const W = Math.max(360, pts.length * stepX + 60);
+  const H = 290;
+  const nodes = globalCosmosNodes.map((n, i) => ({
+    x: i * stepX + 46,
+    y: H - ((n.bal - min) / (max - min || 1)) * (H - 95) - 48,
+    data: n, idx: i
+  }));
+  let linesSvg = '';
+  for (let i = 1; i < nodes.length; i++) {
+    const a = nodes.at(i - 1), b = nodes.at(i);
+    const col = b.data.pnl >= 0 ? '#00ffa3' : '#ff3b6b';
+    linesSvg += `<line x1="${a.x}" y1="${a.y.toFixed(1)}" x2="${b.x}" y2="${b.y.toFixed(1)}" stroke="${col}" stroke-width="3" stroke-opacity="0.85" filter="url(#bigGlow)"/>`;
+    linesSvg += `<line x1="${a.x}" y1="${a.y.toFixed(1)}" x2="${b.x}" y2="${b.y.toFixed(1)}" stroke="#ffffff" stroke-width="0.9" stroke-dasharray="4,4" stroke-opacity="0.7"/>`;
+  }
+
+  const starsSvg = nodes.map(p => {
+    const isStart = p.idx === 0;
+    const isWin = p.data.pnl >= 0;
+    const col = isStart ? '#00e5ff' : (isWin ? '#00ffa3' : '#ff3b6b');
+    const isSel = p.idx === selectedStarIdx;
+    const r = isSel ? 15 : 11;
+    const cx = p.x, cy = p.y;
+    const sign = p.data.pnl >= 0 ? '+' : '';
+    const pnlTxt = isStart ? '1000$' : `${sign}${p.data.pnl.toFixed(2)}$`;
+    const ring = isSel ? `<circle cx="${cx}" cy="${cy.toFixed(1)}" r="24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4,3"/>` : '';
+    return `<g style="cursor:pointer" onclick="selectStar(${p.idx})">
+      <circle cx="${cx}" cy="${cy.toFixed(1)}" r="28" fill="transparent"/>
+      ${ring}
+      <circle cx="${cx}" cy="${cy.toFixed(1)}" r="${r * 1.6}" fill="${col}" fill-opacity="0.24"/>
+      <polygon points="${cx},${cy - r} ${cx + r*0.32},${cy - r*0.32} ${cx + r},${cy} ${cx + r*0.32},${cy + r*0.32} ${cx},${cy + r} ${cx - r*0.32},${cy + r*0.32} ${cx - r},${cy} ${cx - r*0.32},${cy - r*0.32}" fill="#ffffff" stroke="${col}" stroke-width="1.4"/>
+      <text x="${cx}" y="${(cy - 18).toFixed(1)}" text-anchor="middle" fill="#e6f7ff" font-size="11" font-weight="800">${p.data.coin}</text>
+      <text x="${cx}" y="${(cy + 25).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="11" font-weight="800">${pnlTxt}</text>
+    </g>`;
+  }).join('');
+
+  box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="flex-shrink:0">
+    <defs><filter id="bigGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    ${linesSvg}${starsSvg}
+  </svg>`;
+}
+
+loadData();
+</script>
+</body>
+</html>
