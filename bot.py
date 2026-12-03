@@ -18,14 +18,13 @@ def send_tg(text):
     if not TG_TOKEN or not TG_CHAT_ID:
         print("NO TG SECRETS")
         return
-    url = f"https://telegram.org{TG_TOKEN}/sendMessage"
+                url = "https://api." + "telegram.org" + chr(47) + "bot" + str(TG_TOKEN) + chr(47) + "sendMessage"
+
     r = requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text, "parse_mode": "HTML"}, timeout=10)
     if r.status_code != 200:
         print("TG HTML ERR:", r.text)
         clean = text.replace("<b>", "").replace("</b>", "").replace("<i>", "").replace("</i>", "").replace("<code>", "").replace("</code>", "")
         requests.post(url, json={"chat_id": TG_CHAT_ID, "text": clean}, timeout=10)
-    except Exception:
-        pass
 
 def get_msk_now():
     return datetime.now(timezone.utc) + timedelta(hours=3)
