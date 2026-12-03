@@ -1,5 +1,5 @@
 {
-  "balance": 1028.6410646362572,
+  "balance": 1030.0314196638742,
   "positions": {
     "CASHCAT/USDT:USDT": {
       "tf": "1h",
@@ -15,25 +15,25 @@
       "pump_size": 42.37477638640429,
       "drop_pct": 57.572559366754625,
       "open_ts": 1796307798.971785,
-      "curr_price": 0.04956,
-      "unrealized": 6.88
+      "curr_price": 0.04904,
+      "unrealized": 7.98
     },
     "USELESS/USDT:USDT": {
       "tf": "1h",
       "entry": 0.094594,
       "size_usdt": 44.495,
-      "stop": 0.094594,
+      "stop": 0.085609,
       "tp1": 0.085609,
       "tp2": 0.078071,
       "tp1_hit": true,
-      "trail_active": false,
+      "trail_active": true,
       "score": 64,
       "supernova": false,
       "pump_size": 24.444444444444446,
       "drop_pct": 54.545454545454554,
       "open_ts": 1796309030.4867465,
-      "curr_price": 0.08153,
-      "unrealized": 6.15
+      "curr_price": 0.0807,
+      "unrealized": 6.54
     },
     "ZRO/USDT:USDT": {
       "tf": "1h",
@@ -49,8 +49,8 @@
       "pump_size": 23.003695822600516,
       "drop_pct": 57.69230769230771,
       "open_ts": 1796309030.4867465,
-      "curr_price": 0.927,
-      "unrealized": 4.88
+      "curr_price": 0.9256,
+      "unrealized": 5.01
     },
     "PONS/USDT:USDT": {
       "tf": "1h",
@@ -66,8 +66,8 @@
       "pump_size": 32.26850401920869,
       "drop_pct": 58.557101261727595,
       "open_ts": 1796309030.4867465,
-      "curr_price": 0.10114,
-      "unrealized": 6.2
+      "curr_price": 0.09999,
+      "unrealized": 7.14
     },
     "EIGEN/USDT:USDT": {
       "tf": "1h",
@@ -83,8 +83,8 @@
       "pump_size": 23.370786516853933,
       "drop_pct": 57.21153846153844,
       "open_ts": 1796309030.4867465,
-      "curr_price": 0.0916,
-      "unrealized": 2.9
+      "curr_price": 0.0918,
+      "unrealized": 2.81
     },
     "MSTU/USDT:USDT": {
       "tf": "15m",
@@ -100,25 +100,25 @@
       "pump_size": 27.507886435331226,
       "drop_pct": 41.51376146788988,
       "open_ts": 1796320503.68919,
-      "curr_price": 6.723,
-      "unrealized": 4.93
+      "curr_price": 6.79,
+      "unrealized": 4.41
     },
     "BERA/USDT:USDT": {
       "tf": "15m",
       "entry": 0.075135,
-      "size_usdt": 112.63,
-      "stop": 0.077395,
+      "size_usdt": 56.315,
+      "stop": 0.075135,
       "tp1": 0.073324,
       "tp2": 0.071664,
-      "tp1_hit": false,
+      "tp1_hit": true,
       "trail_active": false,
       "score": 79,
       "supernova": false,
       "pump_size": 11.27298444130128,
       "drop_pct": 45.29485570890841,
       "open_ts": 1796320503.68919,
-      "curr_price": 0.07353,
-      "unrealized": 2.41
+      "curr_price": 0.07328,
+      "unrealized": 1.39
     },
     "BTW/USDT:USDT": {
       "tf": "1h",
@@ -134,8 +134,8 @@
       "pump_size": 22.290964495129028,
       "drop_pct": 45.56752278376137,
       "open_ts": 1796325836.3520975,
-      "curr_price": 2.4287,
-      "unrealized": 0.11
+      "curr_price": 2.3447,
+      "unrealized": 4.06
     },
     "IMX/USDT:USDT": {
       "tf": "15m",
@@ -151,8 +151,8 @@
       "pump_size": 10.082504246542117,
       "drop_pct": 54.27196149217802,
       "open_ts": 1796325836.3520975,
-      "curr_price": 0.08622,
-      "unrealized": 0.11
+      "curr_price": 0.08636,
+      "unrealized": -0.07
     },
     "BMNR/USDT:USDT": {
       "tf": "15m",
@@ -168,11 +168,28 @@
       "pump_size": 12.479740680713135,
       "drop_pct": 47.4025974025974,
       "open_ts": 1796325836.3520975,
-      "curr_price": 13.15,
-      "unrealized": 0.09
+      "curr_price": 13.16,
+      "unrealized": 0.02
+    },
+    "CRWV/USDT:USDT": {
+      "tf": "15m",
+      "entry": 54.93488,
+      "size_usdt": 114.33,
+      "stop": 56.022663,
+      "tp1": 54.063343,
+      "tp2": 53.263888,
+      "tp1_hit": false,
+      "trail_active": false,
+      "score": 79,
+      "supernova": false,
+      "pump_size": 11.509101585437453,
+      "drop_pct": 35.5442176870748,
+      "open_ts": 1796327265.036069,
+      "curr_price": 54.88,
+      "unrealized": 0.11
     }
   },
-  "wins": 19,
+  "wins": 20,
   "losses": 3,
   "cooldowns": {
     "NVDL/USDT:USDT": 1796363703.68919
@@ -212,14 +229,14 @@
     }
   ],
   "rockets": [
-    "\ud83e\ude901H <b>ALGO</b> (+41%) | \u043e\u0442\u043a\u0430\u0442 36% \u2014 \ud83c\udfaf <b>\u0412 \u0417\u041e\u041d\u0415 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u0418</b> (\u0436\u0434\u0451\u0442: \u043f\u0440\u043e\u0431\u043e\u0439 EMA33, \u0431\u0430\u043b\u0430\u043d\u0441 RSI)",
-    "\u26a115m <b>INTW</b> (69/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
-    "\u26a115m <b>NEAR</b> (58/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
-    "\u26a115m <b>MUU</b> (69/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
-    "\u26a115m <b>MORPHO</b> (53/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
-    "\u26a115m <b>SKUU</b> (64/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
-    "\u26a115m <b>VVV</b> (69/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
-    "\u26a115m <b>ARB</b> (53/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)"
+    "\ud83e\ude901H <b>ALGO</b> (+41%) | \u043e\u0442\u043a\u0430\u0442 33% \u2014 \ud83c\udfaf <b>\u0412 \u0417\u041e\u041d\u0415 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u0418</b> (\u0436\u0434\u0451\u0442: \u043f\u0440\u043e\u0431\u043e\u0439 EMA33, \u0431\u0430\u043b\u0430\u043d\u0441 RSI)",
+    "\u26a115m <b>INTW</b> (64/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
+    "\u26a115m <b>MUU</b> (74/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
+    "\u26a115m <b>MORPHO</b> (58/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
+    "\u26a115m <b>PURR</b> (69/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
+    "\u26a115m <b>SKUU</b> (69/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
+    "\u26a115m <b>DOT</b> (58/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
+    "\u26a115m <b>CSOPSKHYNIX2L</b> (74/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)"
   ],
   "pnl_history": [
     {
@@ -257,6 +274,10 @@
     {
       "ts": 1796325836.3520975,
       "pnl": 4.92539164639708
+    },
+    {
+      "ts": 1796327265.036069,
+      "pnl": 1.390355027616953
     }
   ]
 }
