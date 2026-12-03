@@ -463,7 +463,7 @@ for cand in candidates_to_open:
     elite_tag = "🔥 ЭЛИТ 11.1%" if score >= 70 else "⚙️ База 8.8%"
 
     state['positions'][sym] = {'tf': tf, 'entry': entry_price, 'size_usdt': size_usdt, 'stop': stop_p, 'tp1': tp1_p, 'tp2': tp2_p, 'tp1_hit': False, 'trail_active': False, 'score': score, 'supernova': cand['is_supernova'], 'pump_size': cand['pump_size'], 'drop_pct': cand['drop_pct'], 'open_ts': now_ts}
-        send_tg(
+    send_tg(
         f"🌠 <b>НОВАЯ ОРБИТА • ЗАХВАТ ЦЕЛИ: {coin}</b>\n"
         f"━━━━━━━━━━━━━━━━━━\n"
         f"🛸 Контур: <b>{mode_name}</b> • {elite_tag}\n"
