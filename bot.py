@@ -463,7 +463,20 @@ for cand in candidates_to_open:
     elite_tag = "🔥 ЭЛИТ 11.1%" if score >= 70 else "⚙️ База 8.8%"
 
     state['positions'][sym] = {'tf': tf, 'entry': entry_price, 'size_usdt': size_usdt, 'stop': stop_p, 'tp1': tp1_p, 'tp2': tp2_p, 'tp1_hit': False, 'trail_active': False, 'score': score, 'supernova': cand['is_supernova'], 'pump_size': cand['pump_size'], 'drop_pct': cand['drop_pct'], 'open_ts': now_ts}
-    send_tg(f"🌠 <b>НОВАЯ ОРБИТА (ШОРТ): {coin}</b>\n━━━━━━━━━━━━━━\n🎛 Режим: <b>{mode_name}</b> • {elite_tag}\n🧠 Рейтинг: <b>{score}/100</b>\n📊 Причины: {', '.join(cand['reasons'])}\n💵 Ставка: <b>{size_usdt} $</b> (3x)\n📉 Maker-Вход: <code>{entry_price}</code>\n🎯 Т1: <code>{tp1_p}</code> | 🪐 Т2: <code>{tp2_p}</code>\n🛑 Стоп: <code>{stop_p}</code>")
+        send_tg(
+        f"🌠 <b>НОВАЯ ОРБИТА • ЗАХВАТ ЦЕЛИ: {coin}</b>\n"
+        f"━━━━━━━━━━━━━━━━━━\n"
+        f"🛸 Контур: <b>{mode_name}</b> • {elite_tag}\n"
+        f"🧠 Сила сигнала: <b>{score}/100 баллов</b>\n"
+        f"🔭 Телеметрия: {', '.join(cand['reasons'])}\n"
+        f"💎 Объём орбиты: <b>{size_usdt} $</b> (плечо 3x)\n"
+        f"📉 Maker-Вход: <code>{entry_price}</code>\n"
+        f"✨ Тейк 1 (50% + безубыток): <code>{tp1_p}</code>\n"
+        f"🪐 Тейк 2 (полное падение): <code>{tp2_p}</code>\n"
+        f"🌑 Стоп-лосс (защита): <code>{stop_p}</code>\n"
+        f"━━━━━━━━━━━━━━━━━━\n"
+        f"✦ <i>STARFALL v9.0 TEST • Орбитальный захват</i> ✦"
+    )
 
 active_info = []
 for sym, pos in state['positions'].items():
