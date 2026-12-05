@@ -1,5 +1,5 @@
 {
-  "balance": 1095.2282587688956,
+  "balance": 1098.184218585914,
   "positions": {
     "ETHFI/USDT:USDT": {
       "tf": "15m",
@@ -15,8 +15,8 @@
       "pump_size": 26.221948970181387,
       "drop_pct": 54.630715123094966,
       "open_ts": 1796432754.8955228,
-      "curr_price": 0.3784,
-      "unrealized": -3.71
+      "curr_price": 0.3811,
+      "unrealized": -4.42
     },
     "KORU/USDT:USDT": {
       "tf": "15m",
@@ -32,8 +32,8 @@
       "pump_size": 17.70896888346552,
       "drop_pct": 46.85615848406544,
       "open_ts": 1796439192.3955288,
-      "curr_price": 7.325,
-      "unrealized": -2.47
+      "curr_price": 7.364,
+      "unrealized": -3.13
     },
     "IMX/USDT:USDT": {
       "tf": "15m",
@@ -49,8 +49,8 @@
       "pump_size": 19.624093532632813,
       "drop_pct": 51.432880844645524,
       "open_ts": 1796442939.4210334,
-      "curr_price": 0.07525,
-      "unrealized": -1.93
+      "curr_price": 0.07549,
+      "unrealized": -2.33
     },
     "METIS/USDT:USDT": {
       "tf": "15m",
@@ -66,8 +66,8 @@
       "pump_size": 21.82871860914359,
       "drop_pct": 49.26253687315629,
       "open_ts": 1796442939.4210334,
-      "curr_price": 1.747,
-      "unrealized": -1.44
+      "curr_price": 1.758,
+      "unrealized": -2.22
     },
     "APE/USDT:USDT": {
       "tf": "15m",
@@ -83,28 +83,62 @@
       "pump_size": 27.9622296679866,
       "drop_pct": 55.22875816993461,
       "open_ts": 1796446577.6728816,
-      "curr_price": 0.03642,
-      "unrealized": 1.84
+      "curr_price": 0.03696,
+      "unrealized": 0.06
     },
     "LIGHT/USDT:USDT": {
       "tf": "15m",
       "entry": 0.197397,
-      "size_usdt": 121.6,
-      "stop": 0.206008,
+      "size_usdt": 60.8,
+      "stop": 0.197397,
       "tp1": 0.190497,
       "tp2": 0.184169,
-      "tp1_hit": false,
+      "tp1_hit": true,
       "trail_active": false,
       "score": 81,
       "supernova": false,
       "pump_size": 30.25787965616047,
       "drop_pct": 57.007575757575765,
       "open_ts": 1796446577.6728816,
-      "curr_price": 0.1905,
-      "unrealized": 4.25
+      "curr_price": 0.1878,
+      "unrealized": 2.96
+    },
+    "LIT/USDT:USDT": {
+      "tf": "1h",
+      "entry": 2.144042,
+      "size_usdt": 121.9,
+      "stop": 2.380354,
+      "tp1": 1.919439,
+      "tp2": 1.731028,
+      "tp1_hit": false,
+      "trail_active": false,
+      "score": 78,
+      "supernova": false,
+      "pump_size": 44.078341013824875,
+      "drop_pct": 46.95504443282799,
+      "open_ts": 1796458766.5692766,
+      "curr_price": 2.1419,
+      "unrealized": 0.12
+    },
+    "MSTU/USDT:USDT": {
+      "tf": "15m",
+      "entry": 5.063058,
+      "size_usdt": 121.9,
+      "stop": 5.300623,
+      "tp1": 4.87272,
+      "tp2": 4.698124,
+      "tp1_hit": false,
+      "trail_active": false,
+      "score": 74,
+      "supernova": false,
+      "pump_size": 12.889273356401388,
+      "drop_pct": 27.181208053691257,
+      "open_ts": 1796458766.5692766,
+      "curr_price": 5.058,
+      "unrealized": 0.12
     }
   },
-  "wins": 36,
+  "wins": 37,
   "losses": 6,
   "cooldowns": {
     "MET/USDT:USDT": 1796489777.6728816
@@ -144,20 +178,16 @@
     }
   ],
   "rockets": [
-    "\ud83e\ude901H <b>COMP</b> (+107%) | \u043e\u0442\u043a\u0430\u0442 60% \u2014 \ud83c\udf16 \u0441\u0445\u043e\u0434\u0438\u0442 \u0441 \u043e\u0440\u0431\u0438\u0442\u044b",
-    "\ud83e\ude901H <b>CORE</b> (63/100) \u2014 \ud83d\uded1 <b>\u0411\u041b\u041e\u041a: \u0413\u0420\u0410\u0412\u0418-\u0428\u0422\u041e\u0420\u041c BTC +2.1%</b>",
-    "\ud83e\ude901H <b>LIT</b> (78/100) \u2014 \ud83d\uded1 <b>\u0411\u041b\u041e\u041a: \u0413\u0420\u0410\u0412\u0418-\u0428\u0422\u041e\u0420\u041c BTC +2.1%</b>",
-    "\ud83e\ude901H <b>BTW</b> (+59%) | \u043e\u0442\u043a\u0430\u0442 52% \u2014 \ud83c\udfaf <b>\u0412 \u0417\u041e\u041d\u0415 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u0418</b> (\u0436\u0434\u0451\u0442: \u043f\u0440\u043e\u0431\u043e\u0439 EMA33)",
-    "\ud83e\ude901H <b>GRAM</b> (55/100) \u2014 \ud83d\uded1 <b>\u0411\u041b\u041e\u041a: \u0413\u0420\u0410\u0412\u0418-\u0428\u0422\u041e\u0420\u041c BTC +2.1%</b>",
-    "\ud83e\ude901H <b>CRV</b> (55/100) \u2014 \ud83d\uded1 <b>\u0411\u041b\u041e\u041a: \u0413\u0420\u0410\u0412\u0418-\u0428\u0422\u041e\u0420\u041c BTC +2.1%</b>",
-    "\ud83e\ude901H <b>BREV</b> (55/100) \u2014 \ud83d\uded1 <b>\u0411\u041b\u041e\u041a: \u0413\u0420\u0410\u0412\u0418-\u0428\u0422\u041e\u0420\u041c BTC +2.1%</b>",
-    "\ud83e\ude901H <b>ZRO</b> (+48%) | \u043e\u0442\u043a\u0430\u0442 60% \u2014 \ud83c\udf16 \u0441\u0445\u043e\u0434\u0438\u0442 \u0441 \u043e\u0440\u0431\u0438\u0442\u044b"
+    "\ud83e\ude901H <b>COMP</b> (71/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
+    "\ud83e\ude901H <b>ZRO</b> (55/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
+    "\ud83e\ude901H <b>CORE</b> (63/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
+    "\ud83e\ude901H <b>COAI</b> (+59%) | \u043e\u0442\u043a\u0430\u0442 65% \u2014 \ud83c\udf16 \u0441\u0445\u043e\u0434\u0438\u0442 \u0441 \u043e\u0440\u0431\u0438\u0442\u044b",
+    "\ud83e\ude901H <b>GRASS</b> (55/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
+    "\ud83e\ude901H <b>PONS</b> (+56%) | \u043e\u0442\u043a\u0430\u0442 65% \u2014 \ud83c\udf16 \u0441\u0445\u043e\u0434\u0438\u0442 \u0441 \u043e\u0440\u0431\u0438\u0442\u044b",
+    "\ud83e\ude901H <b>GRAM</b> (55/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)",
+    "\ud83e\ude901H <b>CRV</b> (55/100) \u2014 \u0436\u0434\u0451\u0442 \u043e\u0440\u0431\u0438\u0442\u0443 (7/7)"
   ],
   "pnl_history": [
-    {
-      "ts": 1796368086.279656,
-      "pnl": 2.9002376296689105
-    },
     {
       "ts": 1796374823.4531116,
       "pnl": 2.8615812735564323
@@ -241,6 +271,10 @@
     {
       "ts": 1796453995.8979924,
       "pnl": -0.2597759025942673
+    },
+    {
+      "ts": 1796458766.5692766,
+      "pnl": 2.955959817018494
     }
   ]
 }
