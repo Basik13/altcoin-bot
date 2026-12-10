@@ -15,8 +15,8 @@
       "pump_size": 22.607142857142858,
       "drop_pct": 56.082148499210106,
       "open_ts": 1796881041.6420338,
-      "curr_price": 5.95,
-      "unrealized": 2.98
+      "curr_price": 6.147,
+      "unrealized": 0.21
     },
     "SNXX/USDT:USDT": {
       "tf": "1h",
@@ -32,8 +32,8 @@
       "pump_size": 27.604806773180385,
       "drop_pct": 55.354934454612916,
       "open_ts": 1796896673.3577988,
-      "curr_price": 16.451,
-      "unrealized": 0.09
+      "curr_price": 17.079,
+      "unrealized": -3.21
     },
     "MUU/USDT:USDT": {
       "tf": "1h",
@@ -49,8 +49,8 @@
       "pump_size": 29.564402810304436,
       "drop_pct": 43.82129277566539,
       "open_ts": 1796896673.3577988,
-      "curr_price": 12.448,
-      "unrealized": 0.09
+      "curr_price": 12.815,
+      "unrealized": -2.46
     },
     "MVLL/USDT:USDT": {
       "tf": "1h",
@@ -66,8 +66,8 @@
       "pump_size": 22.9103726082578,
       "drop_pct": 55.714285714285694,
       "open_ts": 1796896673.3577988,
-      "curr_price": 8.75,
-      "unrealized": 0.09
+      "curr_price": 8.947,
+      "unrealized": -1.86
     },
     "NVDL/USDT:USDT": {
       "tf": "1h",
@@ -83,7 +83,41 @@
       "pump_size": 26.875699888017923,
       "drop_pct": 31.666666666666654,
       "open_ts": 1796896673.3577988,
-      "curr_price": 10.57,
+      "curr_price": 10.75,
+      "unrealized": -1.38
+    },
+    "ZETA/USDT:USDT": {
+      "tf": "1h",
+      "entry": 0.032402,
+      "size_usdt": 86.34,
+      "stop": 0.040149,
+      "tp1": 0.025039,
+      "tp2": 0.018863,
+      "tp1_hit": false,
+      "trail_active": false,
+      "score": 68,
+      "supernova": false,
+      "pump_size": 22.26818338503964,
+      "drop_pct": 47.98761609907118,
+      "open_ts": 1796902723.9227185,
+      "curr_price": 0.03237,
+      "unrealized": 0.09
+    },
+    "NMR/USDT:USDT": {
+      "tf": "15m",
+      "entry": 7.564557,
+      "size_usdt": 86.34,
+      "stop": 7.808954,
+      "tp1": 7.368745,
+      "tp2": 7.189127,
+      "tp1_hit": false,
+      "trail_active": false,
+      "score": 59,
+      "supernova": false,
+      "pump_size": 10.653685674547983,
+      "drop_pct": 52.088772845953,
+      "open_ts": 1796902723.9227185,
+      "curr_price": 7.557,
       "unrealized": 0.09
     }
   },
@@ -129,9 +163,9 @@
     }
   ],
   "rockets": [
-    "\u26a115m <b>UMA</b> (+60%) | \u043e\u0442\u043a\u0430\u0442 14% \u2014 \ud83c\udf12 \u043d\u0430 \u0432\u0435\u0440\u0448\u0438\u043d\u0435 \u043e\u0440\u0431\u0438\u0442\u044b",
-    "\ud83e\ude901H <b>SOXS</b> (+27%) | \u043e\u0442\u043a\u0430\u0442 50% \u2014 \ud83c\udfaf <b>\u0412 \u0417\u041e\u041d\u0415 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u0418</b> (\u0436\u0434\u0451\u0442: \u043f\u0440\u043e\u0431\u043e\u0439 EMA33)",
-    "\u26a115m <b>API3</b> (+16%) | \u043e\u0442\u043a\u0430\u0442 34% \u2014 \ud83c\udfaf <b>\u0412 \u0417\u041e\u041d\u0415 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u0418</b> (\u0436\u0434\u0451\u0442: \u043f\u0440\u043e\u0431\u043e\u0439 EMA21, \u043a\u0440\u0430\u0441\u043d\u0430\u044f \u0441\u0432\u0435\u0447\u0430, \u0431\u0430\u043b\u0430\u043d\u0441 RSI, \u043e\u0442\u043a\u0430\u0442 \u043e\u0442 \u043f\u0438\u043a\u0430)"
+    "\ud83e\ude901H <b>UMA</b> (+74%) | \u043e\u0442\u043a\u0430\u0442 22% \u2014 \ud83c\udf12 \u043d\u0430 \u0432\u0435\u0440\u0448\u0438\u043d\u0435 \u043e\u0440\u0431\u0438\u0442\u044b",
+    "\ud83e\ude901H <b>API3</b> (+26%) | \u043e\u0442\u043a\u0430\u0442 61% \u2014 \ud83c\udf16 \u0441\u0445\u043e\u0434\u0438\u0442 \u0441 \u043e\u0440\u0431\u0438\u0442\u044b",
+    "\ud83e\ude901H <b>SOXS</b> \u2014 \ud83d\uded1 <b>\u0411\u0410\u041d \u041f\u041e \u0414\u041d\u041a (14\u0434: 0/2)</b>"
   ],
   "pnl_history": [
     {
