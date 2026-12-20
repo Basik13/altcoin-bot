@@ -1,5 +1,5 @@
 {
-  "balance": 1008.1730284287725,
+  "balance": 1010.4212410701566,
   "positions": {
     "GALA/USDT:USDT": {
       "tf": "1h",
@@ -32,28 +32,28 @@
       "pump_size": 71.316473646892,
       "drop_pct": 57.44018028766488,
       "open_ts": 1797730900.1088157,
-      "curr_price": 0.28765,
-      "unrealized": -4.75
+      "curr_price": 0.28507,
+      "unrealized": -3.69
     },
     "O/USDT:USDT": {
       "tf": "15m",
       "entry": 0.543643,
-      "size_usdt": 111.91,
-      "stop": 0.566419,
+      "size_usdt": 55.955,
+      "stop": 0.543643,
       "tp1": 0.525394,
       "tp2": 0.508655,
-      "tp1_hit": false,
+      "tp1_hit": true,
       "trail_active": false,
       "score": 87,
       "supernova": false,
       "pump_size": 10.885680842762403,
       "drop_pct": 45.340501792114615,
       "open_ts": 1797733905.4435456,
-      "curr_price": 0.5392,
-      "unrealized": 0.91
+      "curr_price": 0.5218,
+      "unrealized": 2.25
     }
   },
-  "wins": 96,
+  "wins": 97,
   "losses": 39,
   "cooldowns": {
     "BTW/USDT:USDT": 1797777105.4435456
@@ -93,8 +93,7 @@
     }
   ],
   "rockets": [
-    "\ud83e\ude901H <b>BARD</b> (+23%) | \u043e\u0442\u043a\u0430\u0442 21% \u2014 \ud83c\udf12 \u043d\u0430 \u0432\u0435\u0440\u0448\u0438\u043d\u0435 \u043e\u0440\u0431\u0438\u0442\u044b",
-    "\u26a115m <b>MMT</b> (56/100) \u2014 \u043c\u0430\u043b\u043e \u0431\u0430\u043b\u043b\u043e\u0432 (\u043d\u0443\u0436\u043d\u043e 62+)"
+    "\ud83e\ude901H <b>BARD</b> (+23%) | \u043e\u0442\u043a\u0430\u0442 46% \u2014 \ud83c\udfaf <b>\u0412 \u0417\u041e\u041d\u0415 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u0418</b> (\u0436\u0434\u0451\u0442: \u043f\u0440\u043e\u0431\u043e\u0439 EMA33, \u0431\u0430\u043b\u0430\u043d\u0441 RSI, \u043e\u0442\u043a\u0430\u0442 \u043e\u0442 \u043f\u0438\u043a\u0430)"
   ],
   "pnl_history": [
     {
@@ -112,6 +111,10 @@
     {
       "ts": 1797733905.4435456,
       "pnl": -8.271564438616112
+    },
+    {
+      "ts": 1797741154.2245119,
+      "pnl": 2.2482126413841383
     }
   ]
 }
