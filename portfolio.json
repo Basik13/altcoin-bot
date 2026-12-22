@@ -1,40 +1,6 @@
 {
-  "balance": 1028.7446229933587,
+  "balance": 1041.8766631828294,
   "positions": {
-    "ANUU/USDT:USDT": {
-      "tf": "1h",
-      "entry": 37.895858,
-      "size_usdt": 114.13,
-      "stop": 40.826779,
-      "tp1": 35.110163,
-      "tp2": 32.773347,
-      "tp1_hit": false,
-      "trail_active": false,
-      "score": 74,
-      "supernova": false,
-      "pump_size": 26.04870190222443,
-      "drop_pct": 33.63463368220746,
-      "open_ts": 1797892360.7018337,
-      "curr_price": 37.281,
-      "unrealized": 1.85
-    },
-    "BTW/USDT:USDT": {
-      "tf": "1h",
-      "entry": 1.513512,
-      "size_usdt": 114.13,
-      "stop": 1.929437,
-      "tp1": 1.079645,
-      "tp2": 0.608263,
-      "tp1_hit": false,
-      "trail_active": false,
-      "score": 94,
-      "supernova": true,
-      "pump_size": 76.69642857142857,
-      "drop_pct": 54.365541327124575,
-      "open_ts": 1797907507.2388754,
-      "curr_price": 1.3595,
-      "unrealized": 11.61
-    },
     "MMT/USDT:USDT": {
       "tf": "15m",
       "entry": 0.137237,
@@ -49,8 +15,8 @@
       "pump_size": 10.424710424710412,
       "drop_pct": 43.703703703703674,
       "open_ts": 1797918184.9565961,
-      "curr_price": 0.1357,
-      "unrealized": 1.28
+      "curr_price": 0.1343,
+      "unrealized": 2.44
     },
     "ONDO/USDT:USDT": {
       "tf": "15m",
@@ -66,11 +32,45 @@
       "pump_size": 12.562455389007853,
       "drop_pct": 33.52272727272736,
       "open_ts": 1797918184.9565961,
-      "curr_price": 0.1497,
-      "unrealized": 1.34
+      "curr_price": 0.1531,
+      "unrealized": -0.68
+    },
+    "BTW/USDT:USDT": {
+      "tf": "1h",
+      "entry": 1.365764,
+      "size_usdt": 115.65,
+      "stop": 1.669275,
+      "tp1": 1.077291,
+      "tp2": 0.835303,
+      "tp1_hit": false,
+      "trail_active": false,
+      "score": 99,
+      "supernova": false,
+      "pump_size": 48.97321428571428,
+      "drop_pct": 55.44211485870557,
+      "open_ts": 1797926374.54459,
+      "curr_price": 1.3644,
+      "unrealized": 0.12
+    },
+    "ANUU/USDT:USDT": {
+      "tf": "1h",
+      "entry": 37.306269,
+      "size_usdt": 91.69,
+      "stop": 39.662614,
+      "tp1": 35.06668,
+      "tp2": 33.187972,
+      "tp1_hit": false,
+      "trail_active": false,
+      "score": 64,
+      "supernova": false,
+      "pump_size": 26.04870190222443,
+      "drop_pct": 40.63986679352998,
+      "open_ts": 1797926374.54459,
+      "curr_price": 37.269,
+      "unrealized": 0.09
     }
   },
-  "wins": 104,
+  "wins": 106,
   "losses": 41,
   "cooldowns": {
     "AXTI/USDT:USDT": 1797931966.990124
@@ -110,9 +110,11 @@
     }
   ],
   "rockets": [
-    "\ud83e\ude901H <b>HOME</b> (+173%) | \u043e\u0442\u043a\u0430\u0442 36% \u2014 \ud83c\udfaf <b>\u0412 \u0417\u041e\u041d\u0415 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u0418</b> (\u0436\u0434\u0451\u0442: \u043f\u0440\u043e\u0431\u043e\u0439 EMA33)",
-    "\ud83e\ude901H <b>ASTS</b> (+25%) | \u043e\u0442\u043a\u0430\u0442 49% \u2014 \ud83c\udfaf <b>\u0412 \u0417\u041e\u041d\u0415 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u0418</b> (\u0436\u0434\u0451\u0442: \u043f\u0440\u043e\u0431\u043e\u0439 EMA33)",
-    "\u26a115m <b>ENSO</b> (+13%) | \u043e\u0442\u043a\u0430\u0442 22% \u2014 \ud83c\udf12 \u043d\u0430 \u0432\u0435\u0440\u0448\u0438\u043d\u0435 \u043e\u0440\u0431\u0438\u0442\u044b"
+    "\u26a115m <b>INIT</b> (+111%) | \u043e\u0442\u043a\u0430\u0442 45% \u2014 \ud83c\udfaf <b>\u0412 \u0417\u041e\u041d\u0415 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u0418</b> (\u0436\u0434\u0451\u0442: \u043f\u0440\u043e\u0431\u043e\u0439 EMA21)",
+    "\ud83e\ude901H <b>HOME</b> (+94%) | \u043e\u0442\u043a\u0430\u0442 25% \u2014 \ud83c\udf12 \u043d\u0430 \u0432\u0435\u0440\u0448\u0438\u043d\u0435 \u043e\u0440\u0431\u0438\u0442\u044b",
+    "\ud83e\ude901H <b>EDGE</b> (+27%) | \u043e\u0442\u043a\u0430\u0442 32% \u2014 \ud83c\udfaf <b>\u0412 \u0417\u041e\u041d\u0415 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u0418</b> (\u0436\u0434\u0451\u0442: \u043f\u0440\u043e\u0431\u043e\u0439 EMA33)",
+    "\ud83e\ude901H <b>ASTS</b> (+25%) | \u043e\u0442\u043a\u0430\u0442 53% \u2014 \ud83c\udfaf <b>\u0412 \u0417\u041e\u041d\u0415 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u0418</b> (\u0436\u0434\u0451\u0442: \u043f\u0440\u043e\u0431\u043e\u0439 EMA33)",
+    "\u26a115m <b>ENSO</b> (+12%) | \u043e\u0442\u043a\u0430\u0442 17% \u2014 \ud83c\udf12 \u043d\u0430 \u0432\u0435\u0440\u0448\u0438\u043d\u0435 \u043e\u0440\u0431\u0438\u0442\u044b"
   ],
   "pnl_history": [
     {
@@ -138,6 +140,14 @@
     {
       "ts": 1797911025.405927,
       "pnl": 0.5352409991203805
+    },
+    {
+      "ts": 1797926374.54459,
+      "pnl": 1.8878924324658342
+    },
+    {
+      "ts": 1797926374.54459,
+      "pnl": 11.244147757004892
     }
   ]
 }
