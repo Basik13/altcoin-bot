@@ -1,23 +1,6 @@
 {
-  "balance": 1069.9364531559013,
+  "balance": 1076.10577103395,
   "positions": {
-    "ANUU/USDT:USDT": {
-      "tf": "1h",
-      "entry": 37.306269,
-      "size_usdt": 45.845,
-      "stop": 35.06668,
-      "tp1": 35.06668,
-      "tp2": 33.187972,
-      "tp1_hit": true,
-      "trail_active": true,
-      "score": 64,
-      "supernova": false,
-      "pump_size": 26.04870190222443,
-      "drop_pct": 40.63986679352998,
-      "open_ts": 1797926374.54459,
-      "curr_price": 33.879,
-      "unrealized": 4.21
-    },
     "HOME/USDT:USDT": {
       "tf": "15m",
       "entry": 0.006339,
@@ -32,8 +15,42 @@
       "pump_size": 33.291047480971365,
       "drop_pct": 55.63418617310835,
       "open_ts": 1797947684.820883,
-      "curr_price": 0.006737,
-      "unrealized": -7.27
+      "curr_price": 0.006844,
+      "unrealized": -9.23
+    },
+    "STRK/USDT:USDT": {
+      "tf": "15m",
+      "entry": 0.048208,
+      "size_usdt": 119.45,
+      "stop": 0.049572,
+      "tp1": 0.047115,
+      "tp2": 0.046113,
+      "tp1_hit": false,
+      "trail_active": false,
+      "score": 72,
+      "supernova": false,
+      "pump_size": 12.489044697633647,
+      "drop_pct": 55.78947368421048,
+      "open_ts": 1797961087.1532753,
+      "curr_price": 0.04816,
+      "unrealized": 0.12
+    },
+    "USAR/USDT:USDT": {
+      "tf": "15m",
+      "entry": 5.494489,
+      "size_usdt": 94.7,
+      "stop": 5.684549,
+      "tp1": 5.342212,
+      "tp2": 5.202529,
+      "tp1_hit": false,
+      "trail_active": false,
+      "score": 64,
+      "supernova": false,
+      "pump_size": 15.623785464438406,
+      "drop_pct": 57.33830845771146,
+      "open_ts": 1797961087.1532753,
+      "curr_price": 5.489,
+      "unrealized": 0.09
     }
   },
   "wins": 109,
@@ -76,12 +93,8 @@
     }
   ],
   "rockets": [
-    "\ud83e\ude901H <b>INIT</b> \u2014 \ud83d\uded1 <b>\u0411\u0410\u041d \u041f\u041e \u0424\u0410\u041d\u0414\u0418\u041d\u0413\u0423</b> (-0.9%)",
-    "\u26a115m <b>USAR</b> (+17%) | \u043e\u0442\u043a\u0430\u0442 43% \u2014 \ud83c\udfaf <b>\u0412 \u0417\u041e\u041d\u0415 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u0418</b> (\u0436\u0434\u0451\u0442: \u043f\u0440\u043e\u0431\u043e\u0439 EMA21)",
-    "\u26a115m <b>PROS</b> (+14%) | \u043e\u0442\u043a\u0430\u0442 63% \u2014 \ud83c\udf16 \u0441\u0445\u043e\u0434\u0438\u0442 \u0441 \u043e\u0440\u0431\u0438\u0442\u044b",
-    "\u26a115m <b>EDGE</b> (+14%) | \u043e\u0442\u043a\u0430\u0442 59% \u2014 \ud83c\udf16 \u0441\u0445\u043e\u0434\u0438\u0442 \u0441 \u043e\u0440\u0431\u0438\u0442\u044b",
-    "\u26a115m <b>STRK</b> (+12%) | \u043e\u0442\u043a\u0430\u0442 24% \u2014 \ud83c\udf12 \u043d\u0430 \u0432\u0435\u0440\u0448\u0438\u043d\u0435 \u043e\u0440\u0431\u0438\u0442\u044b",
-    "\u26a115m <b>SNXX</b> \u2014 \ud83d\uded1 <b>\u0411\u0410\u041d \u041f\u041e \u0414\u041d\u041a (14\u0434: 0/2)</b>"
+    "\ud83e\ude901H <b>INIT</b> \u2014 \ud83d\uded1 <b>\u0411\u0410\u041d \u041f\u041e \u0424\u0410\u041d\u0414\u0418\u041d\u0413\u0423</b> (-1.0%)",
+    "\u26a115m <b>SNXX</b> (+10%) | \u043e\u0442\u043a\u0430\u0442 64% \u2014 \ud83c\udf16 \u0441\u0445\u043e\u0434\u0438\u0442 \u0441 \u043e\u0440\u0431\u0438\u0442\u044b"
   ],
   "pnl_history": [
     {
@@ -123,6 +136,10 @@
     {
       "ts": 1797954054.7262185,
       "pnl": 3.9192350568479557
+    },
+    {
+      "ts": 1797961087.1532753,
+      "pnl": 6.16931787804886
     }
   ]
 }
